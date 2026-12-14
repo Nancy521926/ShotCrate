@@ -1,0 +1,56 @@
+# 构建产物
+bin/
+obj/
+dist/
+artifacts/
+
+# 测试产物
+TestResults/
+*.trx
+
+# 发布包
+releases/
+release/
+/SnapFind*.exe
+SnapFindSetup_*.exe
+*.zip
+*.7z
+*.7z.exe
+
+# 运行时依赖，约 537 MB，用 scripts/fetch-libs.ps1 获取，详见 README
+/libs/
+
+# 运行时数据
+/cache/
+/plugins/
+*.log
+
+/backup/
+/.agents/
+AGENTS.md
+/.pi/
+/.work/
+examples
+
+# NuGet
+*.nupkg
+*.snupkg
+
+# 编辑器
+.vs/
+.vscode/
+.idea/
+*.user
+*.code-workspace
+
+# 临时文件
+*.tmp
+*.temp
+*.bak
+*.orig
+*.fragment
+
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
