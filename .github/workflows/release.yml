@@ -59,7 +59,7 @@ jobs:
       - name: Run tests
         shell: pwsh
         run: |
-          dotnet test SnapFind.sln -c Release --nologo
+          dotnet test ShotCrate.sln -c Release --nologo
           if ($LASTEXITCODE -ne 0) { throw "Tests failed; release aborted" }
 
       - name: Build single-edition portable ZIP
@@ -68,7 +68,7 @@ jobs:
           $ErrorActionPreference = "Stop"
           $version = $env:GITHUB_REF_NAME.TrimStart("v")
           $pubDir = Join-Path $env:RUNNER_TEMP "SnapFind-$version"
-          dotnet publish src/SnapFind.csproj -c Release -r win-x64 --self-contained false `
+          dotnet publish src/ShotCrate.csproj -c Release -r win-x64 --self-contained false `
             -p:PublishSingleFile=true -p:Version=$version -o $pubDir
           if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed: $LASTEXITCODE" }
 

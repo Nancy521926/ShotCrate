@@ -13,7 +13,7 @@ public static class Localization
     public static bool IsEnglish => string.Equals(CurrentLanguage, "en-US", StringComparison.OrdinalIgnoreCase);
 
     // ---------- 窗口与导航 ----------
-    public static string WindowTitle => IsEnglish ? "SnapFind Settings" : "SnapFind 设置";
+    public static string WindowTitle => IsEnglish ? "ShotCrate Settings" : "截图匣 设置";
     public static string BtnMaximizeWindow => IsEnglish ? "Maximize" : "最大化";
     public static string BtnRestoreWindow => IsEnglish ? "Restore" : "还原";
     public static string TabGeneral => IsEnglish ? "General" : "通用";
@@ -136,7 +136,7 @@ public static class Localization
     public static string PaddleDownloadCancelled => IsEnglish ? "Download cancelled." : "下载已取消。";
     public static string PaddleReady => IsEnglish ? "PaddleOCR is ready." : "PaddleOCR 已就绪。";
     public static string PaddleRemoved => IsEnglish ? "PaddleOCR runtime deleted." : "PaddleOCR 运行库已删除。";
-    public static string OcrModelNotFoundHint => IsEnglish ? "Reinstall SnapFind to restore the model files." : "请重装 SnapFind 以恢复模型文件。";
+    public static string OcrModelNotFoundHint => IsEnglish ? "Reinstall ShotCrate to restore the model files." : "请重装截图匣以恢复模型文件。";
 
     // ---------- 卡片与提示 ----------
     public static string CardEngineTitle => IsEnglish ? "Engine & display" : "核心引擎与显示";
@@ -248,7 +248,7 @@ public static class Localization
     public static string BtnSearch => IsEnglish ? "Search" : "搜索";
 
     // ---------- 选区与暂存 ----------
-    public static string MultiSessionBarTitle => IsEnglish ? "SnapFind Staged Regions" : "SnapFind 暂存片段";
+    public static string MultiSessionBarTitle => IsEnglish ? "ShotCrate Staged Regions" : "截图匣 暂存片段";
     public static string TipClear => IsEnglish ? "Clear all snippets" : "清空全部片段";
     public static string TipCopyAll => IsEnglish ? "Recognize and copy all text" : "识别并复制全部文字";
     public static string TipInsert => IsEnglish ? "Reorder snippets" : "调整片段顺序";
@@ -286,7 +286,7 @@ public static class Localization
     public static string MsgScreenshotFailed => IsEnglish ? "Couldn't start capture. Try again." : "无法启动截图，请重试。";
     public static string MsgOcrInitFailedShort => IsEnglish ? "The OCR engine didn't start. Reinstall or check the model files." : "识别引擎未启动，请重装或检查模型文件。";
     public static string MsgOcrRecognitionFailedShort => IsEnglish ? "No text found. Try a clearer area." : "未识别到文字，请换一个更清晰的区域重试。";
-    public static string MsgAlreadyRunning => IsEnglish ? "SnapFind is already running." : "SnapFind 已在后台运行。";
+    public static string MsgAlreadyRunning => IsEnglish ? "ShotCrate is already running." : "截图匣 已在后台运行。";
     public static string MsgNoDownloadLink => IsEnglish ? "No download link was available. Opening the releases page." : "未获取到下载链接，已打开发布页。";
     public static string MsgOpenFolderFailed => IsEnglish ? "Couldn't open the folder. Open it manually." : "无法打开目录，请手动打开。";
     public static string MsgPluginCommandFailed => IsEnglish ? "The extension command failed." : "扩展插件命令执行失败。";
@@ -315,8 +315,8 @@ public static class Localization
         ? "The hotkey is invalid or already in use."
         : "快捷键无效或已被占用。";
     public static string MsgHotkeyReservedByApp => IsEnglish
-        ? "This hotkey is reserved by SnapFind."
-        : "该快捷键已被 SnapFind 自身占用。";
+        ? "This hotkey is reserved by ShotCrate."
+        : "该快捷键已被截图匣自身占用。";
     public static string BtnPluginActions => IsEnglish ? "Extensions" : "插件";
     public static string PluginPermissionsLabel => IsEnglish ? "Permissions: " : "权限：";
 
@@ -367,8 +367,14 @@ public static class Localization
     public static string UpdateStatusReady => IsEnglish ? "Update checks connect to GitHub only." : "更新检查仅连接 GitHub。";
 
     // ---------- 关于 ----------
-    public static string AboutBrandTitle => "SnapFind";
-    public static string AboutIntroSlogan => IsEnglish ? "Local screenshot OCR and search for Windows." : "Windows 本地截图 OCR 与检索工具。";
+    public static string AboutBrandTitle => IsEnglish ? "ShotCrate" : "截图匣";
+    public static string AboutSubtitle => IsEnglish
+        ? "Local capture · OCR · mosaic · annotation"
+        : "本地截图 · 文字识别 · 马赛克 · 框选标注";
+    public static string AboutSlogan => IsEnglish
+        ? "Screenshot, OCR, mosaic and annotate — all in your local crate."
+        : "截图、识字、打码、标注，都收进本地截图匣。";
+    public static string AboutIntroSlogan => IsEnglish ? "Local capture · OCR · mosaic · annotation" : "本地截图 · 文字识别 · 马赛克 · 框选标注";
     public static string AboutTagOffline => IsEnglish ? "OCR runs locally" : "OCR 本地运行";
     public static string AboutTagPrivacy => IsEnglish ? "Screenshots stay local" : "截图不上传";
     public static string AboutBentoDiagTitle => IsEnglish ? "Runtime & diagnostics" : "运行环境与诊断";
@@ -387,7 +393,7 @@ public static class Localization
 
     // ---------- 结果窗口 ----------
     public static string EditResultTitle => IsEnglish ? "OCR result" : "识别结果";
-    public static string TrayToolTip => IsEnglish ? "SnapFind · Screenshot OCR" : "SnapFind · 截图 OCR";
+    public static string TrayToolTip => IsEnglish ? "ShotCrate · Screenshot OCR" : "截图匣 · 截图、识字、打码、标注";
     public static string TrayMenuScreenshot => IsEnglish ? "Screenshot OCR" : "截图 OCR";
     public static string TrayMenuTranslate => IsEnglish ? "Translate text" : "文本翻译";
     public static string TrayMenuControlPanel => IsEnglish ? "Control Center" : "控制中心";

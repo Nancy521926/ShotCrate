@@ -12,12 +12,12 @@ namespace SnapFind.Tests
             DirectoryInfo? directory = new(AppContext.BaseDirectory);
             while (directory != null)
             {
-                if (File.Exists(Path.Combine(directory.FullName, "SnapFind.sln")))
+                if (File.Exists(Path.Combine(directory.FullName, "ShotCrate.sln")))
                     return directory.FullName;
                 directory = directory.Parent;
             }
 
-            throw new InvalidOperationException("SnapFind repository root was not found.");
+            throw new InvalidOperationException("ShotCrate repository root was not found.");
         }
     }
 }

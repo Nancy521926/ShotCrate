@@ -11,7 +11,7 @@ TestResults/
 # 发布包
 releases/
 release/
-/SnapFind*.exe
+/ShotCrate*.exe
 SnapFindSetup_*.exe
 *.zip
 *.7z

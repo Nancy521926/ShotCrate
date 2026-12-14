@@ -105,7 +105,7 @@ namespace SnapFind.Tests
                     ConfigManager.Current.Language = "en-US";
                     window.ApplyLocalization();
 
-                    Assert.Equal("SnapFind Settings", GetTextBlock(window, "WindowTitleText")?.Text);
+                    Assert.Equal("ShotCrate Settings", GetTextBlock(window, "WindowTitleText")?.Text);
                     Assert.Equal("General", GetTextBlock(window, "LabelRadioGeneral")?.Text);
                     Assert.Equal("Capture & OCR", GetTextBlock(window, "LabelRadioCapture")?.Text);
                     Assert.Equal("OCR & Language", GetTextBlock(window, "LabelRadioOcr")?.Text);
@@ -137,7 +137,7 @@ namespace SnapFind.Tests
                     ConfigManager.Current.Language = "zh-CN";
                     window.ApplyLocalization();
 
-                    Assert.Equal("SnapFind 设置", GetTextBlock(window, "WindowTitleText")?.Text);
+                    Assert.Equal("截图匣 设置", GetTextBlock(window, "WindowTitleText")?.Text);
                     Assert.Equal("通用", GetTextBlock(window, "LabelRadioGeneral")?.Text);
                     Assert.Equal("截图与识别", GetTextBlock(window, "LabelRadioCapture")?.Text);
                     Assert.Equal("OCR 与语言", GetTextBlock(window, "LabelRadioOcr")?.Text);

@@ -19,7 +19,7 @@
   <ItemGroup>
     <!-- 需要宿主真实的主题资源（Icons.xaml / SettingsResources.xaml）与 App.ApplyTheme()，
          否则渲染出来的控件全是透明/黑色，几何断言没有意义。 -->
-    <ProjectReference Include="..\SnapFind.csproj" />
+    <ProjectReference Include="..\ShotCrate.csproj" />
   </ItemGroup>
 
   <ItemGroup>

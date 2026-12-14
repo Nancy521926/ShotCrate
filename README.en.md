@@ -1,6 +1,6 @@
 <div align="center">
 
-# SnapFind
+# ShotCrate (截图匣)
 
 <p>
   <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white" alt=".NET 8.0" /></a>
@@ -18,7 +18,7 @@
 
 </div>
 
-**SnapFind** is a high-performance, lightweight, and offline-first screenshot OCR and search utility deeply customized for Windows. RapidOCR is built in, while PaddleOCR can be downloaded on demand. OCR inference runs entirely on your machine; screenshots and text are not uploaded. Only the update check connects to GitHub. It also provides quick search, automated copy-to-close workflows, and multi-session staged drawers.
+**ShotCrate (截图匣)** is a high-performance, lightweight, and offline-first screenshot OCR and search utility deeply customized for Windows. RapidOCR is built in, while PaddleOCR can be downloaded on demand. OCR inference runs entirely on your machine; screenshots and text are not uploaded. Only the update check connects to GitHub. It also provides quick search, automated copy-to-close workflows, and multi-session staged drawers.
 
 ### 📊 Why Choose SnapFind?
 
@@ -91,13 +91,13 @@ SnapFind/
 │   ├── SnapFind.Plugin.Abstractions/  # Plugin contract (one capability per file)
 │   ├── SnapFind.Plugin.TestHost/ # Plugin static checker (used by tests and --verify-plugin)
 │   ├── SnapFind.Ui/              # Windows, controls, theme, motion
-│   └── SnapFind.csproj           # Main project (setup.iss lives next to it)
+│   └── ShotCrate.csproj           # Main project (setup.iss lives next to it)
 ├── tests/                        # Unit tests (xUnit, grouped per package)
 ├── scripts/                      # fetch-libs.ps1 (deps) / build.ps1 (packaging)
 ├── assets/                       # Repo assets: screenshots/ used by this README
 ├── tools/                        # Packaging tools: Inno Setup
 ├── .github/                      # CI and issue templates
-├── SnapFind.sln
+├── ShotCrate.sln
 └── README.md · README.en.md · LICENSE.md
 ```
 
@@ -149,7 +149,7 @@ A tier that is not downloaded can still be selected; the matching download row a
    ```bash
    git clone https://github.com/Loecedas/SnapFind.git
    cd SnapFind/src
-   dotnet run --project SnapFind.csproj
+   dotnet run --project ShotCrate.csproj
    ```
 
 ### Getting runtime dependencies (`libs/`)

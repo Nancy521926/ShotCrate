@@ -622,7 +622,7 @@ namespace SnapFind
             string fileName = Path.GetFileName(_releaseInfo.DownloadUrl);
             if (string.IsNullOrEmpty(fileName))
             {
-                fileName = $"SnapFindUpdate_{_releaseInfo.TagName}.exe";
+                fileName = $"ShotCrateUpdate_{_releaseInfo.TagName}.exe";
             }
             string cacheDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "cache");
             string filePath = Path.Combine(cacheDir, fileName);
@@ -746,7 +746,7 @@ namespace SnapFind
                             string currentDir = AppDomain.CurrentDomain.BaseDirectory;
                             string cacheDir = Path.Combine(currentDir, "cache");
                             string currentExe = Process.GetCurrentProcess().MainModule?.FileName
-                                ?? Path.Combine(currentDir, "SnapFind.exe");
+                                ?? Path.Combine(currentDir, "ShotCrate.exe");
                             string tempUpdater = Path.Combine(cacheDir, "temp_updater.exe");
 
                             if (!await VerifyDownloadedPackageAsync(filePath))
@@ -872,7 +872,7 @@ namespace SnapFind
                 GitHubRelease? release = await EnsureReleaseInfoAsync(force: false);
 
                 string markdown = "";
-                string tagName = "SnapFind";
+                string tagName = "ShotCrate";
                 string? url = null;
                 if (release != null && !string.IsNullOrWhiteSpace(release.Body))
                 {

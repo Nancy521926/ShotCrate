@@ -9,12 +9,12 @@ namespace SnapFind.Tests
         {
             var assets = new[]
             {
-                "SnapFindPortable_v2.5.5.zip",
-                "SnapFindSetup_Rapid_v2.5.5.exe",
-                "SnapFindSetup_v2.5.5.exe"
+                "ShotCratePortable_v2.5.5.zip",
+                "ShotCrateSetup_Rapid_v2.5.5.exe",
+                "ShotCrateSetup_v2.5.5.exe"
             };
 
-            Assert.Equal("SnapFindSetup_v2.5.5.exe", UpdateHelper.SelectAsset(assets, isInstalled: true));
+            Assert.Equal("ShotCrateSetup_v2.5.5.exe", UpdateHelper.SelectAsset(assets, isInstalled: true));
         }
 
         [Fact]
@@ -22,13 +22,13 @@ namespace SnapFind.Tests
         {
             var assets = new[]
             {
-                "SnapFindPortable_Rapid_v2.5.5.7z.exe",
-                "SnapFindPortable_Rapid_v2.5.5.zip",
-                "SnapFindPortable_v2.5.5.zip",
-                "SnapFindSetup_v2.5.5.exe"
+                "ShotCratePortable_Rapid_v2.5.5.7z.exe",
+                "ShotCratePortable_Rapid_v2.5.5.zip",
+                "ShotCratePortable_v2.5.5.zip",
+                "ShotCrateSetup_v2.5.5.exe"
             };
 
-            Assert.Equal("SnapFindPortable_v2.5.5.zip", UpdateHelper.SelectAsset(assets, isInstalled: false));
+            Assert.Equal("ShotCratePortable_v2.5.5.zip", UpdateHelper.SelectAsset(assets, isInstalled: false));
         }
 
         [Fact]
@@ -36,8 +36,8 @@ namespace SnapFind.Tests
         {
             var assets = new[]
             {
-                "SnapFindPortable_v2.5.5.zip",
-                "SnapFindPortable_v2.5.5.7z.exe"
+                "ShotCratePortable_v2.5.5.zip",
+                "ShotCratePortable_v2.5.5.7z.exe"
             };
 
             Assert.Null(UpdateHelper.SelectAsset(assets, isInstalled: true));
@@ -48,7 +48,7 @@ namespace SnapFind.Tests
         {
             var assets = new[]
             {
-                "SnapFindSetup_v2.5.5.exe"
+                "ShotCrateSetup_v2.5.5.exe"
             };
 
             Assert.Null(UpdateHelper.SelectAsset(assets, isInstalled: false));
@@ -59,11 +59,11 @@ namespace SnapFind.Tests
         {
             var assets = new[]
             {
-                "SnapFindPortable_v2.4.8.zip",
-                "SnapFindSetup_Rapid_v2.4.8.exe"
+                "ShotCratePortable_v2.4.8.zip",
+                "ShotCrateSetup_Rapid_v2.4.8.exe"
             };
 
-            Assert.Equal("SnapFindSetup_Rapid_v2.4.8.exe", UpdateHelper.SelectAsset(assets, isInstalled: true));
+            Assert.Equal("ShotCrateSetup_Rapid_v2.4.8.exe", UpdateHelper.SelectAsset(assets, isInstalled: true));
         }
 
         [Fact]
@@ -71,11 +71,11 @@ namespace SnapFind.Tests
         {
             var assets = new[]
             {
-                "SnapFindPortable_Rapid_v2.4.8.7z.exe",
-                "SnapFindPortable_Rapid_v2.4.8.zip"
+                "ShotCratePortable_Rapid_v2.4.8.7z.exe",
+                "ShotCratePortable_Rapid_v2.4.8.zip"
             };
 
-            Assert.Equal("SnapFindPortable_Rapid_v2.4.8.zip", UpdateHelper.SelectAsset(assets, isInstalled: false));
+            Assert.Equal("ShotCratePortable_Rapid_v2.4.8.zip", UpdateHelper.SelectAsset(assets, isInstalled: false));
         }
 
         [Fact]
@@ -83,10 +83,10 @@ namespace SnapFind.Tests
         {
             var assets = new[]
             {
-                "SnapFindPortable_Rapid_v2.4.8.7z.exe"
+                "ShotCratePortable_Rapid_v2.4.8.7z.exe"
             };
 
-            Assert.Equal("SnapFindPortable_Rapid_v2.4.8.7z.exe", UpdateHelper.SelectAsset(assets, isInstalled: false));
+            Assert.Equal("ShotCratePortable_Rapid_v2.4.8.7z.exe", UpdateHelper.SelectAsset(assets, isInstalled: false));
         }
 
         [Fact]

@@ -1,4 +1,4 @@
-﻿# SnapFind 打包脚本：产物只写到 releases\portables 与 releases\installers，
+﻿# ShotCrate 打包脚本：产物只写到 releases\portables 与 releases\installers，
 # 发布暂存目录放在系统 TEMP，便携包只出 ZIP。
 param(
     [string]$Version = "",
@@ -18,11 +18,11 @@ $nextVersion = $Version.TrimStart('v')
 $suffix = if ($Full) { "-full" } else { "" }
 if (-not $nextVersion) {
     # 未显式指定 -Version 时，从主项目 csproj 读取版本，避免打包脚本与程序版本漂移
-    $projPath = Join-Path $srcDir "SnapFind.csproj"
+    $projPath = Join-Path $srcDir "ShotCrate.csproj"
     $versionMatch = [regex]::Match((Get-Content -Raw $projPath), '<Version>\s*([^<\s]+)\s*</Version>')
     if ($versionMatch.Success) { $nextVersion = $versionMatch.Groups[1].Value }
 }
-if (-not $nextVersion) { throw "无法确定版本号：请用 -Version 指定，或在 src\SnapFind.csproj 中设置 <Version>。" }
+if (-not $nextVersion) { throw "无法确定版本号：请用 -Version 指定，或在 src\ShotCrate.csproj 中设置 <Version>。" }
 
 if (-not (Test-Path $installersDir)) { New-Item -ItemType Directory -Path $installersDir -Force | Out-Null }
 if (-not (Test-Path $portablesDir)) { New-Item -ItemType Directory -Path $portablesDir -Force | Out-Null }
@@ -67,13 +67,13 @@ if ($Full) {
     }
 }
 
-Write-Host "Packaging SnapFind v$nextVersion ($(if ($Full) { 'full offline' } else { 'lite' }))" -ForegroundColor Green
+Write-Host "Packaging ShotCrate v$nextVersion ($(if ($Full) { 'full offline' } else { 'lite' }))" -ForegroundColor Green
 
-Get-Process -Name "SnapFind" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+Get-Process -Name "ShotCrate" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 Start-Sleep -Milliseconds 300
 
 # 发布暂存目录放在系统 TEMP，不写入仓库根目录
-$buildDir = Join-Path ([System.IO.Path]::GetTempPath()) "SnapFind-$nextVersion"
+$buildDir = Join-Path ([System.IO.Path]::GetTempPath()) "ShotCrate-$nextVersion"
 if (Test-Path $buildDir) {
     # 杀软/索引器可能短暂占着刚拉起的 exe，Remove-Item 会直接抛“拒绝访问”把整个打包中止。
     # 先重试；实在删不掉就用新目录，保证打包本身不会因临时目录而失败。
@@ -83,20 +83,20 @@ if (Test-Path $buildDir) {
         catch { Start-Sleep -Milliseconds 400 }
     }
     if (-not $cleared) {
-        $buildDir = Join-Path ([System.IO.Path]::GetTempPath()) "SnapFind-$nextVersion-$(Get-Random -Maximum 99999)"
+        $buildDir = Join-Path ([System.IO.Path]::GetTempPath()) "ShotCrate-$nextVersion-$(Get-Random -Maximum 99999)"
         Write-Host "旧临时目录被占用，改用 $buildDir" -ForegroundColor Yellow
     }
 }
 New-Item -ItemType Directory -Path $buildDir -Force | Out-Null
 
 $includeModels = if ($Full) { "true" } else { "false" }
-dotnet publish "$srcDir\SnapFind.csproj" -c Release -r win-x64 --self-contained false `
+dotnet publish "$srcDir\ShotCrate.csproj" -c Release -r win-x64 --self-contained false `
     -p:PublishSingleFile=true -p:Version=$nextVersion -p:IncludeScriptModels=$includeModels -o $buildDir
 if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed: $LASTEXITCODE" }
 
-$publishExe = "$buildDir\SnapFind.exe"
+$publishExe = "$buildDir\ShotCrate.exe"
 $rapidDir = "$buildDir\libs\rapid"
-if (-not (Test-Path $publishExe)) { throw "SnapFind.exe was not produced." }
+if (-not (Test-Path $publishExe)) { throw "ShotCrate.exe was not produced." }
 if (-not (Test-Path $rapidDir)) { throw "libs\rapid was not produced." }
 if (Test-Path "$buildDir\libs\paddle") { throw "Base package must not contain libs\paddle." }
 
@@ -112,16 +112,16 @@ if (-not (Test-Path "$buildDir\libs\rapid\rapid_models")) {
 }
 
 if (-not $NoZip) {
-    $zipDest = "$portablesDir\SnapFindPortable_v$nextVersion$suffix.zip"
-    Compress-Archive -Path "$buildDir\SnapFind.exe", "$buildDir\libs" -DestinationPath $zipDest -CompressionLevel Optimal -Force
+    $zipDest = "$portablesDir\ShotCratePortable_v$nextVersion$suffix.zip"
+    Compress-Archive -Path "$buildDir\ShotCrate.exe", "$buildDir\libs" -DestinationPath $zipDest -CompressionLevel Optimal -Force
     Write-Host "Portable ZIP: $zipDest" -ForegroundColor Green
 
-    # 校验 ZIP 只包含 SnapFind.exe 与 libs/**，防止废弃文件被带入便携包
+    # 校验 ZIP 只包含 ShotCrate.exe 与 libs/**，防止废弃文件被带入便携包
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $archive = [System.IO.Compression.ZipFile]::OpenRead($zipDest)
     try {
         $invalid = @($archive.Entries | Where-Object {
-            $_.FullName -notmatch '^SnapFind\.exe$' -and
+            $_.FullName -notmatch '^ShotCrate\.exe$' -and
             $_.FullName -notmatch '^libs[/\\]?$' -and
             $_.FullName -notmatch '^libs[/\\]rapid[/\\]?$' -and
             $_.FullName -notmatch '^libs[/\\]rapid[/\\].+'
@@ -151,7 +151,7 @@ if (-not $NoInstaller) {
 
     & $isccPath /DAppVersion=$nextVersion /DOutputSuffix=$suffix /DIncludeScriptModels=$includeModels /DPublishDir="$buildDir" /O"$installersDir" "$srcDir\setup.iss"
     if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed: $LASTEXITCODE" }
-    Write-Host "Installer: $installersDir\SnapFindSetup_v$nextVersion$suffix.exe" -ForegroundColor Green
+    Write-Host "Installer: $installersDir\ShotCrateSetup_v$nextVersion$suffix.exe" -ForegroundColor Green
 }
 
 # 校验清单：应用下载后会按 Release 里的 SHA256SUMS.txt 比对 SHA-256，
@@ -159,9 +159,9 @@ if (-not $NoInstaller) {
 $sumsPath = Join-Path $workspaceRoot "releases\SHA256SUMS.txt"
 $sumTargets = @()
 $sumTargets += @(Get-ChildItem -Path $portablesDir -File -ErrorAction SilentlyContinue |
-    Where-Object { $_.Name -match "^SnapFindPortable_v$([regex]::Escape($nextVersion))(-full)?\.zip$" } | ForEach-Object FullName)
+    Where-Object { $_.Name -match "^ShotCratePortable_v$([regex]::Escape($nextVersion))(-full)?\.zip$" } | ForEach-Object FullName)
 $sumTargets += @(Get-ChildItem -Path $installersDir -File -ErrorAction SilentlyContinue |
-    Where-Object { $_.Name -match "^SnapFindSetup_v$([regex]::Escape($nextVersion))(-full)?\.exe$" } | ForEach-Object FullName)
+    Where-Object { $_.Name -match "^ShotCrateSetup_v$([regex]::Escape($nextVersion))(-full)?\.exe$" } | ForEach-Object FullName)
 $sumLines = @()
 foreach ($f in $sumTargets) {
     if (Test-Path $f) {

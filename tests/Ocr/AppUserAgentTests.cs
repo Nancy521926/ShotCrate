@@ -16,7 +16,7 @@ namespace SnapFind.Tests
             string ua = AppUserAgent.Value;
 
             Assert.False(string.IsNullOrWhiteSpace(ua));
-            Assert.True(ua.StartsWith("SnapFind", StringComparison.Ordinal), $"UA 应以 SnapFind 开头，实际：{ua}");
+            Assert.True(ua.StartsWith("ShotCrate", StringComparison.Ordinal), $"UA 应以 SnapFind 开头，实际：{ua}");
 
             // 这一行本身就是回归点：以前它被写死在三个下载器里，其中一处直接漏了。
             Assert.DoesNotContain(" ", ua);

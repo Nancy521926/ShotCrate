@@ -218,7 +218,7 @@ namespace SnapFind.OcrWorker
             if (_process != null && !_process.HasExited) return true;
             ShutdownLocked();
 
-            string exe = Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, "SnapFind.exe");
+            string exe = Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, "ShotCrate.exe");
             if (!File.Exists(exe))
             {
                 _disabled = true;

@@ -5,7 +5,7 @@ namespace SnapFind.Tests
 {
     public class UpdateSourceFallbackTests
     {
-        private const string PackageUrl = "https://github.com/Loecedas/SnapFind/releases/download/v3.3.11/SnapFindPortable_v3.3.11.zip";
+        private const string PackageUrl = "https://github.com/Loecedas/SnapFind/releases/download/v3.3.11/ShotCratePortable_v3.3.11.zip";
 
         [Fact]
         public void Auto_StartsWithOfficialThenFallsBackToMirrors()

@@ -393,7 +393,7 @@ namespace SnapFind
 
                     {
 
-                        string[] patterns = new[] { "SnapFindSetup_*.exe", "SnapFindPortable_*.7z.exe", "SnapFindPortable_*.zip", "SnapFindUpdate_*.exe" };
+                        string[] patterns = new[] { "ShotCrateSetup_*.exe", "ShotCratePortable_*.7z.exe", "ShotCratePortable_*.zip", "ShotCrateUpdate_*.exe", "SnapFindSetup_*.exe", "SnapFindPortable_*.7z.exe", "SnapFindPortable_*.zip", "SnapFindUpdate_*.exe" };
 
                         foreach (string pattern in patterns)
 
@@ -427,7 +427,7 @@ namespace SnapFind
 
             // 1. Single Instance check
 
-            _mutex = new Mutex(true, "SnapFind-SingleInstance-Mutex-Key", out bool isNewInstance);
+            _mutex = new Mutex(true, "ShotCrate-SingleInstance-Mutex-Key", out bool isNewInstance);
             _ownsMutex = isNewInstance;
             _mutexOwnerThreadId = Environment.CurrentManagedThreadId;
 
@@ -477,7 +477,7 @@ namespace SnapFind
 
             // 2. Initialize a lightweight hidden HwndSource (WS_POPUP | WS_EX_TOOLWINDOW) for hotkeys & tray menu
             _hotkeyHookSource = new System.Windows.Interop.HwndSource(
-                new System.Windows.Interop.HwndSourceParameters("SnapFind.HotkeyHook")
+                new System.Windows.Interop.HwndSourceParameters("ShotCrate.HotkeyHook")
                 {
                     Width = 0,
                     Height = 0,
@@ -644,7 +644,7 @@ namespace SnapFind
         {
             try
             {
-                ToastWindow.ShowToast(string.IsNullOrWhiteSpace(title) ? "SnapFind" : title, message ?? "");
+                ToastWindow.ShowToast(string.IsNullOrWhiteSpace(title) ? "ShotCrate" : title, message ?? "");
             }
             catch { }
         }
@@ -2220,7 +2220,7 @@ namespace SnapFind
 
                     // Auto-heal path in registry in case the app was moved or renamed
 
-                    key.SetValue("SnapFind", $"\"{exePath}\"");
+                    key.SetValue("ShotCrate", $"\"{exePath}\"");
 
                 }
 
@@ -2380,11 +2380,11 @@ namespace SnapFind
 
                 string sourceDir = tempExtractDir;
 
-                if (!File.Exists(Path.Combine(sourceDir, "SnapFind.exe")))
+                if (!File.Exists(Path.Combine(sourceDir, "ShotCrate.exe")))
 
                 {
 
-                    var matchedExe = Directory.GetFiles(tempExtractDir, "SnapFind.exe", SearchOption.AllDirectories)
+                    var matchedExe = Directory.GetFiles(tempExtractDir, "ShotCrate.exe", SearchOption.AllDirectories)
 
                         .FirstOrDefault();
 
@@ -2408,7 +2408,7 @@ namespace SnapFind
 
                 // 重启新版本
 
-                string mainExe = Path.Combine(destDir, "SnapFind.exe");
+                string mainExe = Path.Combine(destDir, "ShotCrate.exe");
 
                 System.Diagnostics.Process.Start(new ProcessStartInfo(mainExe) { UseShellExecute = true });
 
@@ -2434,7 +2434,7 @@ namespace SnapFind
 
                 {
 
-                    string mainExe = Path.Combine(destDir, "SnapFind.exe");
+                    string mainExe = Path.Combine(destDir, "ShotCrate.exe");
 
                     System.Diagnostics.Process.Start(new ProcessStartInfo(mainExe) { UseShellExecute = true });
 

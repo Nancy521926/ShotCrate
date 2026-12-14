@@ -1,6 +1,6 @@
 <div align="center">
 
-# SnapFind
+# ShotCrate（截图匣）
 
 <p>
   <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white" alt=".NET 8.0" /></a>
@@ -18,11 +18,15 @@
 
 </div>
 
-**SnapFind** 是一款专为 Windows 系统深度定制的高性能、纯本地离线截图 OCR 识别与搜索工具。它内置轻量化 RapidOCR 引擎，并以 PaddleOCR 作为可选引擎按需下载，拥有毫秒级的截图唤起速度，OCR 推理全程本地，截图与文字不上传；仅「检查更新」会连接 GitHub；并提供快速复制、一键搜索与多图暂存抽屉等强大交互。
+**ShotCrate（截图匣）** 是一款基于 [SnapFind](https://github.com/Loecedas/SnapFind)（MIT）二开的 Windows 本地轻量截图工具。
 
-### 📊 为什么选择 SnapFind？
+> **截图、识字、打码、标注，都收进本地截图匣。**（本地截图 · 文字识别 · 马赛克 · 框选标注）
 
-| 特性 / 指标 | 常见在线/云端 OCR | Electron 架构工具 | **SnapFind** |
+在 SnapFind 原有「框选 OCR 识别与搜索」能力之上，新增**框选后原地标注**（矩形/椭圆/箭头/画笔/马赛克 + 撤销）、**复制图片**与**保存为文件**；OCR 推理全程本地，截图与文字不上传。它内置轻量化 RapidOCR 引擎，并以 PaddleOCR 作为可选引擎按需下载，拥有毫秒级的截图唤起速度，OCR 推理全程本地，截图与文字不上传；仅「检查更新」会连接 GitHub；并提供快速复制、一键搜索与多图暂存抽屉等强大交互。
+
+### 📊 为什么选择 ShotCrate？
+
+| 特性 / 指标 | 常见在线/云端 OCR | Electron 架构工具 | **ShotCrate** |
 | :--- | :---: | :---: | :---: |
 | **数据隐私** | ⚠️ 截图需上传云端 | 视服务而定 | 🟢 **本地推理，截图不上传** |
 | **后台待机内存** | ~50MB - 100MB | 🔴 **200MB - 500MB** | 🟢 **~45MB（闲置 30 秒后 < 10MB）** |
@@ -91,13 +95,13 @@ SnapFind/
 │   ├── SnapFind.Plugin.Abstractions/  # 插件契约（一个能力一个文件）
 │   ├── SnapFind.Plugin.TestHost/ # 插件静态体检器（测试与 --verify-plugin 使用）
 │   ├── SnapFind.Ui/              # 窗口、控件、主题、动效
-│   └── SnapFind.csproj           # 主程序工程（setup.iss 安装脚本同目录）
+│   └── ShotCrate.csproj           # 主程序工程（setup.iss 安装脚本同目录）
 ├── tests/                        # 单元测试（xUnit，按包分目录）
 ├── scripts/                      # fetch-libs.ps1（依赖） / build.ps1（打包发布）
 ├── assets/                       # 仓库资源：screenshots/ 演示图
 ├── tools/                        # 打包工具：Inno Setup
 ├── .github/                      # CI 与 Issue 模板
-├── SnapFind.sln
+├── ShotCrate.sln
 └── README.md · README.en.md · LICENSE.md
 ```
 
@@ -149,7 +153,7 @@ libs\
    ```bash
    git clone https://github.com/Loecedas/SnapFind.git
    cd SnapFind/src
-   dotnet run --project SnapFind.csproj
+   dotnet run --project ShotCrate.csproj
    ```
 
 ### 获取运行时依赖 `libs/`（源码编译必读）

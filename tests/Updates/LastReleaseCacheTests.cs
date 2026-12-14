@@ -56,7 +56,7 @@ namespace SnapFind.Tests
                 {
                     TagName = "v98.7.6",
                     Body = "notes",
-                    DownloadUrl = "https://github.com/Loecedas/SnapFind/releases/download/v98.7.6/SnapFindPortable_v98.7.6.zip",
+                    DownloadUrl = "https://github.com/Loecedas/SnapFind/releases/download/v98.7.6/ShotCratePortable_v98.7.6.zip",
                     Size = 4096,
                     Source = "github"
                 };

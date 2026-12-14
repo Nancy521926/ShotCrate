@@ -71,8 +71,8 @@ jobs:
           key: libs-${{ hashFiles('scripts/fetch-libs.ps1') }}
 
       - name: Build
-        run: dotnet build SnapFind.sln -c Release
+        run: dotnet build ShotCrate.sln -c Release
 
       # 复用上一步的 Release 构建产物，不再重复编译整个解决方案
       - name: Test
-        run: dotnet test SnapFind.sln -c Release --no-build --nologo
+        run: dotnet test ShotCrate.sln -c Release --no-build --nologo

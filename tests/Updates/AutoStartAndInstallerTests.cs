@@ -42,7 +42,7 @@ namespace SnapFind.Tests
 
             var runLines = lines.Skip(runIndex + 1)
                 .TakeWhile(l => !l.TrimStart().StartsWith("[", StringComparison.Ordinal))
-                .Where(l => l.Contains("SnapFind.exe", StringComparison.OrdinalIgnoreCase))
+                .Where(l => l.Contains("ShotCrate.exe", StringComparison.OrdinalIgnoreCase))
                 .ToList();
 
             Assert.NotEmpty(runLines);

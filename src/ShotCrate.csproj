@@ -11,9 +11,10 @@
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <DefineConstants>$(DefineConstants);USE_RAPID_OCR</DefineConstants>
     <Version>2.6.2</Version>
+    <AssemblyName>ShotCrate</AssemblyName>
     <AssemblyVersion>$(Version)</AssemblyVersion>
     <FileVersion>$(Version)</FileVersion>
-    <BaseOutputPath>bin\SnapFind\</BaseOutputPath>
+    <BaseOutputPath>bin\ShotCrate\</BaseOutputPath>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>
   </PropertyGroup>

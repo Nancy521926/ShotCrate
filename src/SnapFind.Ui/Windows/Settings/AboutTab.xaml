@@ -60,12 +60,12 @@
                                                 </Image>
                                                 <StackPanel Grid.Column="1" Margin="18,0,0,0" VerticalAlignment="Center">
                                                     <StackPanel Orientation="Horizontal">
-                                                        <TextBlock x:Name="AboutBrandTitleText" Text="SnapFind" FontWeight="SemiBold" FontSize="24" Foreground="{DynamicResource TextMain}" VerticalAlignment="Center"/>
+                                                        <TextBlock x:Name="AboutBrandTitleText" Text="ShotCrate" FontWeight="SemiBold" FontSize="24" Foreground="{DynamicResource TextMain}" VerticalAlignment="Center"/>
                                                         <Border Background="{DynamicResource CardBg}" BorderBrush="{DynamicResource BorderLight}" BorderThickness="1" CornerRadius="5" Padding="7,1" Margin="10,0,0,0" VerticalAlignment="Center">
                                                             <TextBlock x:Name="AboutVersionText" Text="v0.0.0" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
                                                         </Border>
                                                     </StackPanel>
-                                                    <TextBlock x:Name="AboutIntroContentText" Text="框选、识别、复制与检索，全部在本机完成。" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,6,0,0"/>
+                                                    <TextBlock x:Name="AboutIntroContentText" Text="本地截图 · 文字识别 · 马赛克 · 框选标注" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,6,0,0"/>
                                                     <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
                                                         <StackPanel Orientation="Horizontal" Margin="0,0,14,0">
                                                             <primitives:LucideIcon Width="14" Height="14" StrokeThickness="2" Data="{StaticResource GeoCheck}" Stroke="{DynamicResource SuccessGreen}" Margin="0,0,5,0" VerticalAlignment="Center"/>

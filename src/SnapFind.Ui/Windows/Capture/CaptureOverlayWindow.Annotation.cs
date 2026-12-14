@@ -678,7 +678,7 @@ public partial class CaptureOverlayWindow
             composite = CompositeRegionsWithAnnotations();
             if (ClipboardHelper.SetImage(composite))
             {
-                ToastWindow.ShowToast("SnapFind", Localization.MsgImageCopied, null, 2600, anchorToActiveWindow: false);
+                ToastWindow.ShowToast("ShotCrate", Localization.MsgImageCopied, null, 2600, anchorToActiveWindow: false);
                 if (!ConfigManager.Current.MultiRegionSelection)
                 {
                     CancelScreenshot();
@@ -686,7 +686,7 @@ public partial class CaptureOverlayWindow
             }
             else
             {
-                ToastWindow.ShowToast("SnapFind", Localization.MsgCopyFailed, null, 2600, anchorToActiveWindow: false);
+                ToastWindow.ShowToast("ShotCrate", Localization.MsgCopyFailed, null, 2600, anchorToActiveWindow: false);
             }
         }
         finally
@@ -704,7 +704,7 @@ public partial class CaptureOverlayWindow
         var dlg = new Microsoft.Win32.SaveFileDialog
         {
             Title = Localization.SaveImageDialogTitle,
-            FileName = "SnapFind_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"),
+            FileName = "ShotCrate_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"),
             DefaultExt = ".png",
             AddExtension = true,
             Filter = Localization.SaveImageFilter,
@@ -719,7 +719,7 @@ public partial class CaptureOverlayWindow
         {
             image = CompositeRegionsWithAnnotations();
             SaveBitmapToFile(image, dlg.FileName);
-            ToastWindow.ShowToast("SnapFind", Localization.MsgImageSaved(System.IO.Path.GetFileName(dlg.FileName)),
+            ToastWindow.ShowToast("ShotCrate", Localization.MsgImageSaved(System.IO.Path.GetFileName(dlg.FileName)),
                 null, 2600, anchorToActiveWindow: false);
             if (!ConfigManager.Current.MultiRegionSelection)
             {
@@ -728,7 +728,7 @@ public partial class CaptureOverlayWindow
         }
         catch
         {
-            ToastWindow.ShowToast("SnapFind", Localization.MsgImageSaveFailed, null, 2600, anchorToActiveWindow: false);
+            ToastWindow.ShowToast("ShotCrate", Localization.MsgImageSaveFailed, null, 2600, anchorToActiveWindow: false);
         }
         finally
         {

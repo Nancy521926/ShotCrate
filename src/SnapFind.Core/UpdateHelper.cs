@@ -57,26 +57,26 @@ namespace SnapFind
             if (isInstalled)
             {
                 return names.FirstOrDefault(name =>
-                           name.StartsWith("SnapFindSetup_v", StringComparison.OrdinalIgnoreCase) &&
+                           name.StartsWith("ShotCrateSetup_v", StringComparison.OrdinalIgnoreCase) &&
                            name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) &&
                            !name.EndsWith(".7z.exe", StringComparison.OrdinalIgnoreCase))
                        ?? names.FirstOrDefault(name =>
-                           name.StartsWith("SnapFindSetup_", StringComparison.OrdinalIgnoreCase) &&
+                           name.StartsWith("ShotCrateSetup_", StringComparison.OrdinalIgnoreCase) &&
                            name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) &&
                            !name.EndsWith(".7z.exe", StringComparison.OrdinalIgnoreCase));
             }
 
             return names.FirstOrDefault(name =>
-                       name.StartsWith("SnapFindPortable_v", StringComparison.OrdinalIgnoreCase) &&
+                       name.StartsWith("ShotCratePortable_v", StringComparison.OrdinalIgnoreCase) &&
                        name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
                    ?? names.FirstOrDefault(name =>
-                       name.StartsWith("SnapFindPortable_", StringComparison.OrdinalIgnoreCase) &&
+                       name.StartsWith("ShotCratePortable_", StringComparison.OrdinalIgnoreCase) &&
                        name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
                    ?? names.FirstOrDefault(name =>
-                       name.StartsWith("SnapFindPortable_", StringComparison.OrdinalIgnoreCase) &&
+                       name.StartsWith("ShotCratePortable_", StringComparison.OrdinalIgnoreCase) &&
                        name.EndsWith(".7z.exe", StringComparison.OrdinalIgnoreCase))
                    ?? names.FirstOrDefault(name =>
-                       name.StartsWith("SnapFindPortable_", StringComparison.OrdinalIgnoreCase) &&
+                       name.StartsWith("ShotCratePortable_", StringComparison.OrdinalIgnoreCase) &&
                        name.EndsWith(".7z", StringComparison.OrdinalIgnoreCase));
         }
 

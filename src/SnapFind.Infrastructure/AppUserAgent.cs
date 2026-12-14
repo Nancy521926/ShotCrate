@@ -24,10 +24,10 @@ namespace SnapFind
             string? info = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
             string version = (info ?? "").Split('+')[0].Split(' ')[0].Trim();
 
-            string candidate = version.Length == 0 ? "SnapFind" : "SnapFind/" + version;
+            string candidate = version.Length == 0 ? "ShotCrate" : "ShotCrate/" + version;
 
             // 拼错了会在第一次下载时抛 FormatException——比 403 更难查，这里直接退回裸名字。
-            return ProductInfoHeaderValue.TryParse(candidate, out _) ? candidate : "SnapFind";
+            return ProductInfoHeaderValue.TryParse(candidate, out _) ? candidate : "ShotCrate";
         }
     }
 }
