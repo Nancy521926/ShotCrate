@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SnapFind</RootNamespace>
+    <AssemblyName>SnapFind.Platform</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SnapFind.Core\SnapFind.Core.csproj" />
+    <ProjectReference Include="..\SnapFind.Diagnostics\SnapFind.Diagnostics.csproj" />
+    <ProjectReference Include="..\SnapFind.Plugin.Abstractions\SnapFind.Plugin.Abstractions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 截图标注合成与图片剪贴板（CF_DIB）需要 GDI+ 位图操作，版本与 SnapFind.Ocr 保持一致 -->
+    <PackageReference Include="System.Drawing.Common" Version="8.0.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- CF_HTML 偏移量是纯逻辑，必须能单测（不需要真实剪贴板）。 -->
+    <InternalsVisibleTo Include="SnapFind.Tests" />
+  </ItemGroup>
+
+</Project>
