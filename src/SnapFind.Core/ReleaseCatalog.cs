@@ -15,7 +15,7 @@ namespace SnapFind
     /// </summary>
     public static class ReleaseCatalog
     {
-        public const string GitHubApiUrl = "https://api.github.com/repos/Loecedas/SnapFind/releases/latest";
+        public const string GitHubApiUrl = "https://api.github.com/repos/Nancy521926/ShotCrate/releases/latest";
         public const string GiteeApiUrl = "https://gitee.com/api/v5/repos/loecedas/SnapFind/releases/latest";
         public const string GiteeReleasesPageUrl = "https://gitee.com/loecedas/SnapFind/releases";
         public const string PluginGitHubApiUrl = "https://api.github.com/repos/Loecedas/SnapFind.Plugin/releases/latest";

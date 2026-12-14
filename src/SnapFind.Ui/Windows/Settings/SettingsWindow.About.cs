@@ -361,7 +361,7 @@ namespace SnapFind
             }
         }
 
-        private const string RepoIssuesUrl = "https://github.com/Loecedas/SnapFind/issues/";
+        private const string RepoIssuesUrl = "https://github.com/Nancy521926/ShotCrate/issues/";
 
         // 行内语法：**粗体**、`代码`、[文字](链接)、#123（GitHub issue 引用）
         private static readonly Regex InlineTokenRegex = new Regex(
@@ -613,7 +613,7 @@ namespace SnapFind
 
             if (_releaseInfo == null || string.IsNullOrEmpty(_releaseInfo.DownloadUrl))
             {
-                string fallbackUrl = _releaseInfo?.HtmlUrl ?? "https://github.com/Loecedas/SnapFind/releases/latest";
+                string fallbackUrl = _releaseInfo?.HtmlUrl ?? "https://github.com/Nancy521926/ShotCrate/releases/latest";
                 ModernDialog.Show(Localization.MsgNoDownloadLink, Localization.TitleError, MessageBoxButton.OK, MessageBoxImage.Error);
                 try { Process.Start(new ProcessStartInfo(fallbackUrl) { UseShellExecute = true }); } catch { }
                 return;

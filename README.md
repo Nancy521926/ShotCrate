@@ -5,9 +5,9 @@
 <p>
   <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white" alt=".NET 8.0" /></a>
   <a href="./LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License" /></a>
-  <a href="https://github.com/Loecedas/SnapFind/releases"><img src="https://img.shields.io/github/v/release/Loecedas/SnapFind?logo=github" alt="Latest Release" /></a>
-  <a href="https://github.com/Loecedas/SnapFind/releases"><img src="https://img.shields.io/github/downloads/Loecedas/SnapFind/total?logo=github" alt="Downloads" /></a>
-  <a href="https://github.com/Loecedas/SnapFind"><img src="https://img.shields.io/github/stars/Loecedas/SnapFind?style=flat&logo=github" alt="Stars" /></a>
+  <a href="https://github.com/Nancy521926/ShotCrate/releases"><img src="https://img.shields.io/github/v/release/Nancy521926/ShotCrate?logo=github" alt="Latest Release" /></a>
+  <a href="https://github.com/Nancy521926/ShotCrate/releases"><img src="https://img.shields.io/github/downloads/Nancy521926/ShotCrate/total?logo=github" alt="Downloads" /></a>
+  <a href="https://github.com/Nancy521926/ShotCrate"><img src="https://img.shields.io/github/stars/Nancy521926/ShotCrate?style=flat&logo=github" alt="Stars" /></a>
 </p>
 
 *一款专为 Windows 系统深度定制的高性能、纯本地离线截图 OCR 识别与搜索工具*
@@ -18,7 +18,7 @@
 
 </div>
 
-**ShotCrate（截图匣）** 是一款基于 [SnapFind](https://github.com/Loecedas/SnapFind)（MIT）二开的 Windows 本地轻量截图工具。
+**ShotCrate（截图匣）** 是一款基于 [SnapFind](https://github.com/Nancy521926/ShotCrate)（MIT）二开的 Windows 本地轻量截图工具。
 
 > **截图、识字、打码、标注，都收进本地截图匣。**（本地截图 · 文字识别 · 马赛克 · 框选标注）
 
@@ -148,10 +148,10 @@ libs\
 - 运行环境：[.NET 8.0 Desktop Runtime (x64)](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
 
 ### 安装与使用
-1. **下载使用**：前往 [Releases 页面](https://github.com/Loecedas/SnapFind/releases) 下载安装包（`SnapFindSetup_*.exe`）或便携 ZIP（`SnapFindPortable_*.zip`）。
+1. **下载使用**：前往 [Releases 页面](https://github.com/Nancy521926/ShotCrate/releases) 下载安装包（`SnapFindSetup_*.exe`）或便携 ZIP（`SnapFindPortable_*.zip`）。
 2. **源码调试**：先按下节获取 `libs/`，再执行：
    ```bash
-   git clone https://github.com/Loecedas/SnapFind.git
+   git clone https://github.com/Nancy521926/ShotCrate.git
    cd SnapFind/src
    dotnet run --project ShotCrate.csproj
    ```

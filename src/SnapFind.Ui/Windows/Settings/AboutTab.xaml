@@ -93,7 +93,7 @@
                                                     <ColumnDefinition Width="Auto"/>
                                                     <ColumnDefinition Width="*"/>
                                                 </Grid.ColumnDefinitions>
-                                                <Button Grid.Column="0" Click="AboutLinkGithub_Click" Style="{StaticResource CardLinkButton}" ToolTip="github.com/Loecedas/SnapFind">
+                                                <Button Grid.Column="0" Click="AboutLinkGithub_Click" Style="{StaticResource CardLinkButton}" ToolTip="github.com/Nancy521926/ShotCrate">
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                         <primitives:LucideIcon Width="14" Height="14" StrokeThickness="2" Data="{StaticResource GeoGithubOutline}" Stroke="{DynamicResource TextSecondary}" Margin="0,0,7,0" VerticalAlignment="Center"/>
                                                         <TextBlock x:Name="AboutLinkGithubText" Text="GitHub 仓库" FontSize="12" FontWeight="Medium" VerticalAlignment="Center"/>
@@ -107,7 +107,7 @@
                                                     </StackPanel>
                                                 </Button>
                                                 <Border Grid.Column="3" Width="1" Height="16" Background="{DynamicResource BorderLight}" VerticalAlignment="Center"/>
-                                                <Button Grid.Column="4" Click="AboutLinkIssues_Click" Style="{StaticResource CardLinkButton}" ToolTip="github.com/Loecedas/SnapFind/issues">
+                                                <Button Grid.Column="4" Click="AboutLinkIssues_Click" Style="{StaticResource CardLinkButton}" ToolTip="github.com/Nancy521926/ShotCrate/issues">
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                         <primitives:LucideIcon Width="14" Height="14" StrokeThickness="2" Data="{StaticResource GeoFeedback}" Stroke="{DynamicResource TextSecondary}" Margin="0,0,7,0" VerticalAlignment="Center"/>
                                                         <TextBlock x:Name="AboutLinkIssuesText" Text="问题反馈" FontSize="12" FontWeight="Medium" VerticalAlignment="Center"/>

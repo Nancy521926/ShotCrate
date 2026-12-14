@@ -1074,7 +1074,7 @@ namespace SnapFind
 
         internal void AboutLinkGithub_Click(object sender, RoutedEventArgs e)
         {
-            try { Process.Start(new ProcessStartInfo("https://github.com/Loecedas/SnapFind") { UseShellExecute = true }); } catch { }
+            try { Process.Start(new ProcessStartInfo("https://github.com/Nancy521926/ShotCrate") { UseShellExecute = true }); } catch { }
         }
 
         internal void AboutLinkWebsite_Click(object sender, RoutedEventArgs e)
@@ -1084,7 +1084,7 @@ namespace SnapFind
 
         internal void AboutLinkIssues_Click(object sender, RoutedEventArgs e)
         {
-            try { Process.Start(new ProcessStartInfo("https://github.com/Loecedas/SnapFind/issues") { UseShellExecute = true }); } catch { }
+            try { Process.Start(new ProcessStartInfo("https://github.com/Nancy521926/ShotCrate/issues") { UseShellExecute = true }); } catch { }
         }
 
         // ─────────────────────────────────────────────────────────────────
